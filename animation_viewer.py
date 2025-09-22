@@ -36,7 +36,6 @@ def play_animation(img, data, CenterX, CenterY, repeat=5, frame_gap=0.06, SCALE=
             img.clip_composite_draw(l, 0, w, h, 0, '', x, y, dw, dh)
             update_canvas()
             delay(frame_gap)
-        delay(1.0)
 try:
     while True:
         play_animation(img_run, data_run, CenterX, CenterY, repeat=5, frame_gap=frame_gap, SCALE=SCALE)
