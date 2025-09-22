@@ -59,7 +59,7 @@ try:
         (img_run,    data_run,    frame_gap),
         (img_attack, data_attack, frame_gap),
         (img_jump_attack, data_jump_attack, frame_gap),
-        (img_spin_attack, data_attack, frame_gap),
+        (img_spin_attack, data_spin_attack, frame_gap),
         (img_damage, data_damage, frame_gap)
     ]
     while True:
