@@ -26,6 +26,10 @@ data_spin_attack = dict(
     lefts  =[14,99,196,288,385,488,578,641,740,832,923,1006,1120,1215,1311,1406,1501,1596],
     widths =[75,85,80,85,91,78,51,87,80,83,74,106,87,85,86,86,87,87]
 )
+data_damage = dict(
+    lefts  =[16,115,201,288,392,561,664,763,843],
+    widths =[79,67,84,91,152,90,90,79,76]
+)
 
 CenterX, CenterY = 640, 110
 SCALE = 5.0
@@ -55,7 +59,8 @@ try:
         (img_run,    data_run,    frame_gap),
         (img_attack, data_attack, frame_gap),
         (img_jump_attack, data_jump_attack, frame_gap),
-        (img_spin_attack, data_attack, frame_gap)
+        (img_spin_attack, data_attack, frame_gap),
+        (img_damage, data_damage, frame_gap)
     ]
     while True:
         for img, meta, FG in actions:
