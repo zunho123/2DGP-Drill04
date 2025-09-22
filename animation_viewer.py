@@ -9,11 +9,12 @@ img_jump_attack = load_image('jump_attack.png')
 img_spin_attack = load_image('spin_attack.png')
 img_damage = load_image('damage.png')
 
+
+
 data_run = dict (
     lefts=[15, 112, 204, 291, 377, 472, 561, 648],
     widths=[84, 79, 74, 72, 81, 75, 73, 75]
 )
-
 data_attack = dict (
     lefts  =[16,81,179,310,403,488,572,657,772,886],
     widths =[64,89,122,85,82,63,73,107,105,90]
@@ -39,8 +40,8 @@ def play_animation(img, data, CenterX, CenterY, repeat=5, frame_gap=0.06, SCALE=
     lefts = data['lefts']
     widths = data['widths']
 
-    h = img.h
     aw = sum(widths) / len(widths)
+    h = img.h
 
     for _ in range(repeat):
         for l, w in zip(lefts, widths):
@@ -48,6 +49,9 @@ def play_animation(img, data, CenterX, CenterY, repeat=5, frame_gap=0.06, SCALE=
             dh = int(h * SCALE)
             x = CenterX
             y = int(CenterY + dh / 2)
+
+            x_offset = int(((w- aw) / 2) * SCALE)
+            x += x_offset
 
             clear_canvas()
             img.clip_composite_draw(l, 0, w, h, 0, '', x, y, dw, dh)
