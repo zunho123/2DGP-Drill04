@@ -1,22 +1,13 @@
 from pico2d import *
 
-open_canvas()
+open_canvas(1280, 720)
+CenterX, CenterY = 640, 110
+SCALE = 5.0
 
-grass = load_image('grass.png')
-character = load_image('character_running.png')
+img_run = load_image('run.png')
+img_attack = load_image('attack.png')
+img_jump_attack = load_image('jump_attack.png')
+img_spin_attack = load_image('spin_attack.png')
+img_damage = load_image('damage.png')
 
-lefts  = [8, 73, 132, 184, 237, 302, 361, 413]
-widths = [58, 53, 45, 46, 58, 52, 45, 45]
-bottom = 7
-height = 60
 
-frame = 0
-for x in range(0, 800, 10):
-    clear_canvas()
-    grass.draw(400, 30)
-    character.clip_draw(lefts[frame], bottom, widths[frame], height, x, 90)
-    update_canvas()
-    frame = (frame + 1) % len(lefts)
-    delay(0.05)
-
-close_canvas()
