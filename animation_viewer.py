@@ -8,7 +8,14 @@ img_attack = load_image('attack.png')
 img_jump_attack = load_image('jump_attack.png')
 img_spin_attack = load_image('spin_attack.png')
 img_damage = load_image('damage.png')
-
+'''
+과제의 추가 조건 
+1. 프레임 크기가 프레임마다 달라지는 복잡한 Sprite Sheet 사용
+2. 애니메이션 별 프레임 수가 서로 다른 경우 지원
+두 가지 조건을 만족 시키기위해서 크기가 달라지는 sprite sheet를 사용하기위해 잘라서 써야하는 png파일을 가져와 사용했습니다.(원본 첨부)
+하나의 함수를 통해 프레임 수가 모두 다른 5가지 동작을 구현했습니다.
+일정한 간격을 가진 sprite sheet가 아니라서 좌우 간격(lefts) 값 계산은 ai에게 맡겼습니다.(copilot 사용해도 된다고 하셔서 사용했습니다.)
+'''
 data_run = dict (
     lefts=[15, 112, 204, 291, 377, 472, 561, 648],
     widths=[84, 79, 74, 72, 81, 75, 73, 75]
