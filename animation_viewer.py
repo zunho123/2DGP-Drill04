@@ -8,6 +8,7 @@ img_attack = load_image('attack.png')
 img_jump_attack = load_image('jump_attack.png')
 img_spin_attack = load_image('spin_attack.png')
 img_damage = load_image('damage.png')
+
 '''
 과제의 추가 조건 
 1. 프레임 크기가 프레임마다 달라지는 복잡한 Sprite Sheet 사용
