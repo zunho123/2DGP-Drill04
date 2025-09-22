@@ -14,6 +14,11 @@ data_run = dict (
     widths=[84, 79, 74, 72, 81, 75, 73, 75]
 )
 
+data_attack = dict (
+    lefts  =[16,81,179,310,403,488,572,657,772,886],
+    widths =[64,89,122,85,82,63,73,107,105,90]
+)
+
 CenterX, CenterY = 640, 110
 SCALE = 5.0
 frame_gap = 0.06
@@ -36,9 +41,16 @@ def play_animation(img, data, CenterX, CenterY, repeat=5, frame_gap=0.06, SCALE=
             img.clip_composite_draw(l, 0, w, h, 0, '', x, y, dw, dh)
             update_canvas()
             delay(frame_gap)
+
 try:
+    actions = [
+        (img_run,    data_run,    frame_gap),
+        (img_attack, data_attack, frame_gap),
+    ]
     while True:
-        play_animation(img_run, data_run, CenterX, CenterY, repeat=5, frame_gap=frame_gap, SCALE=SCALE)
+        for img, meta, FG in actions:
+            play_animation(img, meta, CenterX, CenterY, repeat=5, frame_gap = FG, SCALE=SCALE)
+            delay(1.0)
 except KeyboardInterrupt:
     pass
 finally:
