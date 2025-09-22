@@ -9,8 +9,6 @@ img_jump_attack = load_image('jump_attack.png')
 img_spin_attack = load_image('spin_attack.png')
 img_damage = load_image('damage.png')
 
-
-
 data_run = dict (
     lefts=[15, 112, 204, 291, 377, 472, 561, 648],
     widths=[84, 79, 74, 72, 81, 75, 73, 75]
@@ -64,7 +62,7 @@ try:
         (img_attack, data_attack, frame_gap),
         (img_jump_attack, data_jump_attack, frame_gap),
         (img_spin_attack, data_spin_attack, frame_gap),
-        (img_damage, data_damage, frame_gap)
+        (img_damage, data_damage, frame_gap + 0.03)
     ]
     while True:
         for img, meta, FG in actions:
